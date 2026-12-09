@@ -167,6 +167,12 @@ h2 {
     margin-bottom: 8px; /* Espace en dessous */
 }
 
+.process p {
+    color: #2563eb; /* Couleur bleue */
+    font-weight: bold; /* Texte en gras */
+    margin-top: 8px; /* Espace sous le nom du processus */
+}
+
 /* ===== Fichiers analysés ===== */
 
 .files {
