@@ -81,9 +81,9 @@ while True:
 
     top3 = sorted(processes, key=lambda p: p['memory_percent'], reverse=True)[:3] # ➔ Top 3 des processus les plus gourmands en ressources
     t1, t2, t3= top3
-    print("Top 1:", t1['name'], "-", round(t1['memory_percent'],1), "% RAM")
-    print("Top 2:", t2['name'], "-", round(t2['memory_percent'],1), "% RAM")
-    print("Top 3:", t3['name'], "-", round(t3['memory_percent'],1), "% RAM")
+    print("Top 1:", t1['name'], "-", round(t1['memory_percent'], 1), "% RAM")
+    print("Top 2:", t2['name'], "-", round(t2['memory_percent'], 1), "% RAM")
+    print("Top 3:", t3['name'], "-", round(t3['memory_percent'], 1), "% RAM")
 
 
 
@@ -156,6 +156,10 @@ while True:
     html = html.replace("{{ t2 }}", t2['name'])
     html = html.replace("{{ t3 }}", t3['name'])
 
+    html = html.replace("{{ t1_memory }}", str(round(t1['memory_percent'], 1)))
+    html = html.replace("{{ t2_memory }}", str(round(t2['memory_percent'], 1)))
+    html = html.replace("{{ t3_memory }}", str(round(t3['memory_percent'], 1)))
+
     html = html.replace("{{ txt }}", str(txt))
     html = html.replace("{{ py }}", str(py))
     html = html.replace("{{ pdf }}", str(pdf))
@@ -173,7 +177,6 @@ while True:
     print("index.html généré !")
 
     time.sleep(30)
-
 
 
 
