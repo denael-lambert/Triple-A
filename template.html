@@ -91,25 +91,28 @@
             <p class="ip">{{ IPAddr }}</p> <!-- Affiche l'adresse IP -->
         </section>
 
-        <section id="processes" class="wide"> <!-- Section des trois principaux processus -->
-            <h2>Top 3 processes</h2>
+            <section id="processes" class="wide">
+    <h2>Top 3 processes</h2>
 
-            <div class="podium"> <!-- Contient les trois processus -->
+    <div class="podium">
 
-                <div class="process"> <!-- Premier processus -->
-                    <h3>{{ t1 }}</h3>
-                </div>
+        <div class="process">
+            <h3>{{ t1 }}</h3>
+            <p>{{ t1_memory }} %</p>
+        </div>
 
-                <div class="process"> <!-- Deuxième processus -->
-                    <h3>{{ t2 }}</h3>
-                </div>
+        <div class="process">
+            <h3>{{ t2 }}</h3>
+            <p>{{ t2_memory }} %</p>
+        </div>
 
-                <div class="process"> <!-- Troisième processus -->
-                    <h3>{{ t3 }}</h3>
-                </div>
+        <div class="process">
+            <h3>{{ t3 }}</h3>
+            <p>{{ t3_memory }} %</p>
+        </div>
 
-            </div>
-        </section>
+    </div>
+</section>
 
         <section id="files" class="wide"> <!-- Section des fichiers analysés -->
             <h2>Analyzed files</h2>
