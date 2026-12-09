@@ -1,1 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"> <!-- Définit l'encodage pour afficher correctement les accents -->
+    <meta http-equiv="refresh" content="30">
+    <title>System monitoring - {{ hostname }}</title> <!-- Titre de l'onglet avec le nom de la machine -->
 
+    <link rel="stylesheet" href="template.css"> <!-- Relie le fichier CSS au HTML -->
+</head>
+
+<body>
+
+    <header> <!-- En-tête de la page -->
+        <h1>System dashboard</h1> <!-- Titre principal -->
+    </header>
+
+    <main> <!-- Contenu principal de la page -->
+
+        <section id="system" class="wide"> <!-- Section des informations système -->
+            <h2>System</h2>
+
+            <div class="infos"> <!-- Contient les différentes informations -->
+
+                <div class="tile"> <!-- Case du nom de la machine -->
+                    <p>Hostname</p>
+                    <p class="value">{{ hostname }}</p>
+                </div>
+
+                <div class="tile"> <!-- Case du système d'exploitation -->
+                    <p>Operating system</p>
+                    <p class="value">{{ os_name }}</p>
+                </div>
+
+                <div class="tile"> <!-- Case de l'heure de démarrage -->
+                    <p>Boot time</p>
+                    <p class="value">{{ boot_time }}</p>
+                </div>
+
+                <div class="tile"> <!-- Case de la durée de fonctionnement -->
+                    <p>Uptime</p>
+                    <p class="value">{{ uptime }}</p>
+                </div>
+
+                <div class="tile"> <!-- Case du nombre d'utilisateurs -->
+                    <p>Users</p>
+                    <p class="value">{{ users }}</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="cpu"> <!-- Section du processeur -->
+            <h2>CPU</h2>
+
+            <div class="gauge" style="--value: {{ cpu_percent }};">
+                <!-- La jauge affiche le pourcentage d'utilisation du processeur -->
+                <p>{{ cpu_percent }} %</p>
+            </div>
+
+            <p>
+                <strong>{{ cpu_count }}</strong> cores ·
+                <strong>{{ cpu_freq }}</strong> MHz
+            </p> <!-- Affiche le nombre de cœurs et la fréquence -->
+        </section>
+
+        <section id="memory"> <!-- Section de la mémoire RAM -->
+            <h2>Memory</h2>
+
+            <div class="gauge" style="--value: {{ ram_percent }};">
+                <!-- Jauge circulaire du pourcentage de RAM utilisé -->
+                <p>{{ ram_percent }} %</p>
+            </div>
+
+            <p>
+                <strong>{{ ram_used }} GB</strong> used out of {{ ram_total }} GB
+            </p> <!-- Affiche la RAM utilisée et la RAM totale -->
+
+            <div class="progress"> <!-- Fond de la barre de progression -->
+                <div class="progress-bar"
+                     style="--value: {{ ram_percent }}; width: {{ ram_percent }}%;">
+                    <!-- La largeur dépend du pourcentage de RAM utilisé -->
+                </div>
+            </div>
+        </section>
+
+        <section id="network" class="wide"> <!-- Section du réseau -->
+            <h2>Network</h2>
+
+            <p>Main IP address</p>
+
+            <p class="ip">{{ IPAddr }}</p> <!-- Affiche l'adresse IP -->
+        </section>
+
+        <section id="processes" class="wide"> <!-- Section des trois principaux processus -->
+            <h2>Top 3 processes</h2>
+
+            <div class="podium"> <!-- Contient les trois processus -->
+
+                <div class="process"> <!-- Premier processus -->
+                    <h3>{{ t1 }}</h3>
+                </div>
+
+                <div class="process"> <!-- Deuxième processus -->
+                    <h3>{{ t2 }}</h3>
+                </div>
+
+                <div class="process"> <!-- Troisième processus -->
+                    <h3>{{ t3 }}</h3>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="files" class="wide"> <!-- Section des fichiers analysés -->
+            <h2>Analyzed files</h2>
+
+            <p>
+                <strong>{{ total_files }}</strong> files
+            </p> <!-- Affiche le nombre total de fichiers -->
+
+            <div class="files"> <!-- Contient les différentes extensions -->
+
+                <div class="row"> <!-- Ligne des fichiers TXT -->
+                    <p>.txt</p>
+
+                    <div class="progress"> <!-- Fond de la barre -->
+                        <div class="progress-bar"
+                             style="--value: {{ txt_p }}; width: {{ txt_p }}%;">
+                            <!-- La barre change de couleur selon son pourcentage -->
+                        </div>
+                    </div>
+
+                    <p><strong>{{ txt }}</strong> ({{ txt_p }} %)</p>
+                    <!-- Nombre et pourcentage de fichiers TXT -->
+                </div>
+
+                <div class="row"> <!-- Ligne des fichiers Python -->
+                    <p>.py</p>
+
+                    <div class="progress">
+                        <div class="progress-bar"
+                             style="--value: {{ py_p }}; width: {{ py_p }}%;">
+                            <!-- La barre change de couleur selon son pourcentage -->
+                        </div>
+                    </div>
+
+                    <p><strong>{{ py }}</strong> ({{ py_p }} %)</p>
+                </div>
+
+                <div class="row"> <!-- Ligne des fichiers PDF -->
+                    <p>.pdf</p>
+
+                    <div class="progress">
+                        <div class="progress-bar"
+                             style="--value: {{ pdf_p }}; width: {{ pdf_p }}%;">
+                            <!-- La barre change de couleur selon son pourcentage -->
+                        </div>
+                    </div>
+
+                    <p><strong>{{ pdf }}</strong> ({{ pdf_p }} %)</p>
+                </div>
+
+                <div class="row"> <!-- Ligne des fichiers JPG -->
+                    <p>.jpg</p>
+
+                    <div class="progress">
+                        <div class="progress-bar"
+                             style="--value: {{ jpg_p }}; width: {{ jpg_p }}%;">
+                            <!-- La barre change de couleur selon son pourcentage -->
+                        </div>
+                    </div>
+
+                    <p><strong>{{ jpg }}</strong> ({{ jpg_p }} %)</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer> <!-- Pied de page -->
+        <p>
+            Report generated on {{ hostname }}
+        </p> <!-- Informations sur la génération du rapport -->
+    </footer>
+
+</body>
+</html>

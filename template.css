@@ -1,1 +1,265 @@
+/* ===== Paramètres généraux ===== */
 
+* { /* Sélectionne tous les éléments */
+    box-sizing: border-box; /* La largeur inclut les marges internes et les bordures */
+    margin: 0; /* Supprime les marges par défaut */
+    padding: 0; /* Supprime les espaces intérieurs par défaut */
+}
+
+body { /* Style général de la page */
+    font-family: "Segoe UI", Ubuntu, Arial, sans-serif; /* Définit la police */
+    background: #f1f5f9; /* Fond gris très clair */
+    color: #0f172a; /* Couleur du texte */
+    min-height: 100vh; /* Hauteur minimale égale à l'écran */
+    line-height: 1.5; /* Espace entre les lignes */
+}
+
+/* ===== En-tête ===== */
+
+header {
+    text-align: center; /* Centre le texte */
+    padding: 36px 16px; /* Espace intérieur */
+    background: #ffffff; /* Fond blanc */
+    color: #0f172a; /* Texte bleu nuit */
+}
+
+h1 {
+    font-size: clamp(1.6rem, 5vw, 2.6rem); /* Taille adaptée à l'écran */
+}
+
+/* ===== Contenu principal ===== */
+
+main {
+    display: grid; /* Utilise une grille */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Deux colonnes égales */
+    gap: 24px; /* Espace entre les cartes */
+    max-width: 1000px; /* Largeur maximale */
+    margin: 24px auto; /* Centre le contenu */
+    padding: 0 16px; /* Espace sur les côtés */
+}
+
+/* ===== Cartes ===== */
+
+section {
+    background: #ffffff; /* Fond blanc */
+    border-radius: 32px; /* Coins arrondis */
+    padding: 24px; /* Espace intérieur */
+    text-align: center; /* Texte centré */
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1); /* Ajoute une ombre */
+    overflow-wrap: anywhere; /* Évite les débordements de texte */
+    animation: appear 0.7s ease both; /* Animation d'apparition */
+    transition: translate 0.25s, background-color 0.25s; /* Transitions progressives */
+}
+
+section:hover {
+    translate: 0 -6px; /* La carte monte de 6 pixels */
+    background-color: #eff6ff; /* Fond bleu très clair au survol */
+}
+
+.wide {
+    grid-column: 1 / -1; /* Occupe les deux colonnes */
+}
+
+h2 {
+    font-size: 1.25rem; /* Taille du titre */
+    margin-bottom: 16px; /* Espace sous le titre */
+}
+
+/* ===== Informations système ===== */
+
+.infos {
+    display: grid; /* Active la grille */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Colonnes automatiques */
+    gap: 4px; /* Espace entre les cases */
+}
+
+.tile {
+    border-radius: 20px; /* Coins arrondis */
+    padding: 12px 0; /* Espace intérieur */
+}
+
+.tile p {
+    color: #475569; /* Texte gris */
+    font-size: 1rem; /* Taille normale */
+}
+
+.tile .value {
+    color: #0f172a; /* Texte bleu nuit */
+    font-size: 1.8rem; /* Texte agrandi */
+    font-weight: bold; /* Texte en gras */
+}
+
+/* ===== Jauges circulaires ===== */
+
+@property --fill {
+    syntax: "<number>"; /* La variable contient un nombre */
+    inherits: false; /* Elle n'est pas transmise aux enfants */
+    initial-value: 0; /* Valeur de départ */
+}
+
+.gauge {
+    --color: #2563eb; /* Couleur bleue par défaut */
+    --fill: var(--value); /* Récupère le pourcentage du HTML */
+
+    width: 170px; /* Largeur du cercle */
+    height: 170px; /* Hauteur du cercle */
+    margin: 0 auto 16px; /* Centre le cercle */
+    border-radius: 50%; /* Forme circulaire */
+    display: grid; /* Utilise une grille */
+    place-items: center; /* Centre le texte */
+
+    background:
+        radial-gradient(closest-side, #ffffff 76%, transparent 78%), /* Centre blanc */
+        conic-gradient(var(--color) calc(var(--fill) * 1%), #e2e8f0 0); /* Anneau de progression */
+
+    animation: fill 1.5s ease; /* Animation de remplissage */
+}
+
+.gauge p {
+    font-size: 2rem; /* Agrandit le pourcentage */
+    font-weight: bold; /* Texte en gras */
+}
+
+/* ===== Barres de progression ===== */
+
+.progress {
+    height: 12px; /* Hauteur de la barre */
+    background: #e2e8f0; /* Fond gris */
+    border-radius: 999px; /* Extrémités arrondies */
+    overflow: hidden; /* Cache ce qui dépasse */
+}
+
+#memory .progress {
+    margin-top: 12px; /* Espace au-dessus de la barre RAM */
+}
+
+.progress-bar {
+    height: 100%; /* Utilise toute la hauteur */
+    border-radius: 999px; /* Extrémités arrondies */
+    background: var(--bar, #2563eb); /* Couleur bleue par défaut */
+    animation: grow 1.5s ease; /* Animation de remplissage */
+}
+
+/* ===== Adresse IP ===== */
+
+.ip {
+    font-size: 2rem; /* Texte agrandi */
+    font-weight: bold; /* Texte en gras */
+    font-family: monospace; /* Police à largeur fixe */
+    color: #1d4ed8; /* Couleur bleue */
+}
+
+/* ===== Top 3 des processus ===== */
+
+.podium {
+    display: grid; /* Active la grille */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* Trois colonnes égales */
+    gap: 16px; /* Espace entre les colonnes */
+}
+
+.process {
+    padding: 16px; /* Espace intérieur */
+}
+
+.pid {
+    font-size: smaller; /* Réduit la taille du PID */
+    color: #475569; /* Couleur grise */
+    margin-bottom: 8px; /* Espace en dessous */
+}
+
+/* ===== Fichiers analysés ===== */
+
+.files {
+    margin-top: 16px; /* Espace au-dessus des lignes */
+}
+
+.row {
+    display: grid; /* Utilise une grille */
+    grid-template-columns: 70px 1fr 100px; /* Extension, barre, nombre */
+    align-items: center; /* Aligne les éléments verticalement */
+    gap: 12px; /* Espace entre les colonnes */
+    padding: 8px 0; /* Espace vertical */
+}
+
+/* ===== Pied de page ===== */
+
+footer {
+    text-align: center; /* Centre le texte */
+    color: #475569; /* Texte gris */
+    padding: 16px; /* Espace intérieur */
+}
+
+/* ===== Effets au survol ===== */
+
+.gauge:hover {
+    animation: fill 1.5s ease, refill 1.2s ease; /* Relance l'animation de la jauge */
+}
+
+.progress:hover .progress-bar,
+.row:hover .progress-bar {
+    animation: grow 1.5s ease, regrow 1.2s ease; /* Relance l'animation de la barre */
+}
+
+/* Change le centre de la jauge quand la carte est survolée */
+
+section:hover .gauge {
+    background:
+        radial-gradient(closest-side, #eff6ff 76%, transparent 78%), /* Centre bleu clair */
+        conic-gradient(var(--color) calc(var(--fill) * 1%), #e2e8f0 0); /* Anneau de progression */
+}
+
+/* ===== Animations ===== */
+
+@keyframes refill {
+    from {
+        --fill: 0; /* Commence à zéro */
+    }
+}
+
+@keyframes regrow {
+    from {
+        width: 0; /* Commence sans largeur */
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0; /* Commence invisible */
+        transform: translateY(30px); /* Commence plus bas */
+    }
+}
+
+@keyframes fill {
+    from {
+        --fill: 0; /* Commence à zéro */
+    }
+}
+
+@keyframes grow {
+    from {
+        width: 0; /* Commence sans largeur */
+    }
+}
+
+/* ===== Changement de couleur au-dessus de 50 % ===== */
+
+
+
+#cpu .gauge,
+#memory .gauge,
+#memory .progress-bar,
+#files .progress-bar {
+
+    --over: clamp(0, (var(--value) - 50) * 1000, 1);
+    /* Si le pourcentage dépasse 50, la valeur passe à 1 */
+
+    --color: color-mix(in srgb, #f97316 calc(var(--over) * 100%), #2563eb);
+    /* Mélange le bleu et l'orange selon le pourcentage */
+}
+
+/* Applique la couleur calculée aux barres */
+
+#memory .progress-bar,
+#files .progress-bar {
+    background: var(--color);
+}
